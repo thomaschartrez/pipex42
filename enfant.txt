@@ -1,12 +1,1 @@
-total 24
--rw-r--r--  1 tchartre 2023_mulhouse    6 Mar 26 11:19 COMMIT_EDITMSG
--rw-r--r--  1 tchartre 2023_mulhouse   21 Mar 26 11:16 HEAD
-drwxr-xr-x  2 tchartre 2023_mulhouse    6 Mar 26 11:16 branches
--rw-r--r--  1 tchartre 2023_mulhouse  268 Mar 26 11:16 config
--rw-r--r--  1 tchartre 2023_mulhouse   73 Mar 26 11:16 description
-drwxr-xr-x  2 tchartre 2023_mulhouse 4096 Mar 26 11:16 hooks
--rw-r--r--  1 tchartre 2023_mulhouse  425 Mar 26 11:19 index
-drwxr-xr-x  2 tchartre 2023_mulhouse   21 Mar 26 11:16 info
-drwxr-xr-x  3 tchartre 2023_mulhouse   30 Mar 26 11:19 logs
-drwxr-xr-x 11 tchartre 2023_mulhouse  100 Mar 26 11:19 objects
-drwxr-xr-x  5 tchartre 2023_mulhouse   46 Mar 26 11:19 refs
+30
