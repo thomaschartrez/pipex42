@@ -6,40 +6,70 @@
 /*   By: tchartre <tchartre@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/22 17:39:04 by tchartre          #+#    #+#             */
-/*   Updated: 2024/03/26 10:29:51 by tchartre         ###   ########.fr       */
+/*   Updated: 2024/04/15 17:12:03 by tchartre         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "./pipex.h"
 
+void	free_comm(char **cmd)
+{
+	int	i;
+
+	i = 0;
+	while (cmd[i] != NULL)
+	{
+		//free(cmd[i]);
+		i++;
+	}
+	//free(cmd);
+}
+
 int	main(int argc, char **argv)
 {
 	int		pipe1[2];
-	int		pipe2[2];
+	int		entre;
+	int		sortie;
 	pid_t	pid1;
-	pid_t	pid2;
+	char	*cmd1[4];
 
+	cmd1[0] = "wc";
+	cmd1[1] = "-l";
+	cmd1[2] = ".git";
+	cmd1[3] = NULL;
+	//char	**cmd2;
+	char	*env[] = {NULL};
+
+	entre = open(argv[1], O_RDONLY);
+	if (entre < 0)
+		return (ft_printf("Error,\nopen crash\n"));
+	sortie = open(argv[4], O_RDWR);
+	if (sortie < 0)
+		return (ft_printf("Error,\nopen crash\n"));
 	if (argc != 5)
-		return (printf("Error\n, invalid argument"));
-	if (access(argv[2], R_OK))
-		return (printf("Error\n, invalid argument"));
+		return (ft_printf("Error,\ninvalid argument\n"));
+	if (access(argv[1], R_OK))
+		return (ft_printf("Error,\ninfile cannot be read or does'nt exist\n"));
 	if (access(argv[4], W_OK))
-		return (printf("Error\n, invalid argument"));
-	if (pipe(pipe1) == -1 || pipe(pipe2) == -1)
-		return (printf("Error\n pipe crash"));
+		return (ft_printf("Error,\ncannot write in outfile or does'nt exist\n"));
+	if (pipe(pipe1) == -1)
+		return (ft_printf("Error\n pipe crash"));
 	pid1 = fork();
-	pid2 = fork();
-	if (pid1 == -1 || pid2 == -1)
+	if (pid1 == -1)
 	{
 		close(pipe1[1]);
 		close(pipe1[2]);
-		close(pipe2[2]);
-		close(pipe2[1]);
 		return (printf("Error\n fork crash"));
 	}
+	if (pid1 == 0)
+	{
+		close(pipe1[0]);
+		dup2(sortie, 1);
+		execve("/bin/ls", cmd1, env);
+		close(pipe1[1]);
+	}
 	waitpid(pid1, NULL, 0);
+	free_comm(cmd1);
+//	free_comm(cmd2);
+	return (0);
 }
-
-//ls | cd ..
-// 1ERE etape cd..
-//2EME etape ls res de etape 1
